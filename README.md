@@ -4,6 +4,8 @@ A free zombie survival game for Windows, in 3D and seen from above. Alone, or wi
 
 ![Four players on a street at night, zombies at its end](img/share.jpg)
 
+**[Website](https://zombieworldweb.vercel.app/)**
+
 **[Download the newest version](https://github.com/notAnKy/zombieworldweb/releases/latest/download/ZombieWorld.exe)** (one file, no installation)
 
 - A big random world with seven lands, each more dangerous than the last
