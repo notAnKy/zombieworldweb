@@ -21,17 +21,23 @@ addEventListener('load', async () => {
   }));
   show(+hour.value); if (calm || scrollY > innerHeight / 2 || +hour.value !== 1120) return;
   const from = 1120, to = 1290, long = 5200, t0 = performance.now() + 700;
-  const step = now => { const k = Math.min(Math.max((now - t0) / long, 0), 1), m = from + (to - from) * (k * k * (3 - 2 * k)); hour.value = m; show(m); if (k < 1) film = requestAnimationFrame(step); };
-  film = requestAnimationFrame(step);
+  const tick = now => { const k = Math.min(Math.max((now - t0) / long, 0), 1), m = from + (to - from) * (k * k * (3 - 2 * k)); hour.value = m; show(m); if (k < 1) film = requestAnimationFrame(tick); };
+  film = requestAnimationFrame(tick);
 });
 
-// The lands: which exit are we at, and jumping to one
-const stack = $('.stack'), lands = $$('.land'), jumps = $$('.jump a');
-const top_ = i => stack.getBoundingClientRect().top + scrollY - $('.bar').offsetHeight + i * lands[0].offsetHeight;
-jumps.forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: top_(+a.dataset.i), behavior: calm ? 'auto' : 'smooth' }); }));
-let due = false;
-const mark = () => { due = false; const n = Math.min(Math.max(Math.round((scrollY - top_(0)) / lands[0].offsetHeight), 0), lands.length - 1); jumps.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
-addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(mark); } }, { passive: true }); mark();
+// The lands: one stage that stands still. Every land has its own piece of the way, and only one is ever shown
+document.documentElement.classList.add('pinned');
+const road = $('.lands'), stage = $('.stack'), lands = $$('.land'), jumps = $$('.jump a');
+const start = () => road.getBoundingClientRect().top + scrollY - $('.bar').offsetHeight, step = () => (road.offsetHeight - stage.offsetHeight) / lands.length;
+let now_ = -1, due = false;
+const mark = () => {
+  due = false; const n = Math.min(Math.max(Math.floor((scrollY - start()) / step()), 0), lands.length - 1); if (n === now_) return; const old = now_; now_ = n;
+  lands.forEach((l, i) => { l.classList.toggle('was', i === old); l.classList.toggle('on', i === n); }); jumps.forEach((q, i) => i === n ? q.setAttribute('aria-current', 'true') : q.removeAttribute('aria-current'));
+};
+addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(mark); } }, { passive: true }); addEventListener('resize', mark); mark();
+jumps.forEach(a => a.addEventListener('click', e => { // already on the stage: straight to that land, without running through the others
+  e.preventDefault(); const s = start(), on = scrollY >= s - 2 && scrollY <= s + step() * lands.length; scrollTo({ top: s + (+a.dataset.i + .3) * step(), behavior: calm || on ? 'instant' : 'smooth' });
+}));
 
 // The zombies
 const box = $('.diamond'), pic = $('#z-pic'), who = $$('.who');

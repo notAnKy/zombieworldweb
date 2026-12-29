@@ -72,9 +72,18 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .intro p { font-size: 1.25rem; }
 @media (min-width: 960px) { .intro { grid-template-columns: 1.1fr 1fr; align-items: end; } }
 
-/* ---------- the lands: every one slides over the one before ---------- */
+/* ---------- the lands: the picture stands still while you scroll, then fades to the next one ---------- */
 .lands { position: relative; }
-.land { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); min-height: 30rem; overflow: hidden; background: var(--road-2); }
+.land { position: relative; height: calc(100svh - var(--bar)); min-height: 30rem; overflow: hidden; background: var(--road-2); }
+.pinned .lands { --step: 75svh; height: calc(100svh - var(--bar) + 7 * var(--step)); }
+.pinned .stack { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); overflow: hidden; background: var(--road-2); }
+.pinned .land { position: absolute; inset: 0; height: auto; min-height: 0; opacity: 0; }
+.pinned .land.was { z-index: 1; opacity: 1; } /* the one before stays under the new one, so it never gets dark in between */
+.pinned .land.on { z-index: 2; opacity: 1; animation: fade .6s ease; }
+.pinned .was .exit { opacity: 0; }
+.pinned .on .exit { animation: sign .4s .15s cubic-bezier(.2, .8, .3, 1) backwards; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes sign { from { opacity: 0; transform: translateY(14px); } }
 .land > img { width: 100%; height: 100%; object-fit: cover; }
 .exit { position: absolute; left: var(--edge); bottom: clamp(1.2rem, 6svh, 4rem); width: min(31rem, 100% - 2 * var(--edge)); }
 .tab { width: max-content; margin-left: auto; margin-right: 1.4rem; background: var(--guide); padding: .5rem 1.2rem .1rem; border-radius: 10px 10px 0 0; font-weight: 800; font-size: 1.3rem; line-height: 1.3; box-shadow: inset 0 3px 0 var(--guide), inset 3px 6px 0 -0px var(--guide); position: relative; }
@@ -85,7 +94,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .exit .board p { font-weight: 600; line-height: 1.4; padding-block: .5em 1.25em; }
 .bring { background: var(--warn); color: var(--ink); font-weight: 800; padding: .7rem clamp(1.2rem, 3vw, 2.6rem) .55rem; border-radius: 0 0 14px 14px; line-height: 1.3; }
 .jump { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.jump ol { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); min-height: 30rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: .35rem; padding-right: var(--edge); }
+.jump ol { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: .35rem; padding-right: var(--edge); }
 .jump a { pointer-events: auto; display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 6px; background: rgb(29 33 36 / .88); color: var(--white); font-weight: 800; text-decoration: none; line-height: 1; padding-top: .15em; }
 .jump a:hover { background: var(--guide); } .jump a[aria-current] { background: var(--warn); color: var(--ink); }
 
