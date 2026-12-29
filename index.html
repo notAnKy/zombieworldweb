@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zombie World: a free zombie survival game for Windows</title>
+<meta name="description" content="Survive in a big random world, alone or with up to three friends. Seven lands, 29 guns, your own town, and nights that get worse. Free for Windows.">
+<meta name="theme-color" content="#1d2124">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zombie World">
+<meta property="og:description" content="Survive the night, alone or with up to three friends. Free for Windows.">
+<meta property="og:image" content="/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="font/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#lands">Skip to the lands</a>
+<main>
+  <header class="street" id="top">
+    <div class="view" role="img" aria-label="Four players in pink, orange, blue and green stand on a small-town street and look at the zombies at its end">
+      <picture data-f="0"><source media="(max-aspect-ratio: 4/5)" data-srcset="img/street-tall-090.webp"><img data-src="img/street-090.webp" alt="" width="1920" height="1080"></picture>
+      <picture data-f="1"><source media="(max-aspect-ratio: 4/5)" data-srcset="img/street-tall-130.webp"><img data-src="img/street-130.webp" alt="" width="1920" height="1080"></picture>
+      <picture data-f="2"><source media="(max-aspect-ratio: 4/5)" data-srcset="img/street-tall-172.webp"><img data-src="img/street-172.webp" alt="" width="1920" height="1080"></picture>
+      <picture data-f="3" class="on"><source media="(max-aspect-ratio: 4/5)" srcset="img/street-tall-187.webp"><img src="img/street-187.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+      <picture data-f="4"><source media="(max-aspect-ratio: 4/5)" data-srcset="img/street-tall-196.webp"><img data-src="img/street-196.webp" alt="" width="1920" height="1080"></picture>
+      <picture data-f="5"><source media="(max-aspect-ratio: 4/5)" data-srcset="img/street-tall-210.webp"><img data-src="img/street-210.webp" alt="" width="1920" height="1080"></picture>
+      <picture data-f="6"><source media="(max-aspect-ratio: 4/5)" data-srcset="img/street-tall-235.webp"><img data-src="img/street-235.webp" alt="" width="1920" height="1080"></picture>
+    </div>
+    <div class="gantry">
+      <div class="board big">
+        <h1>Zombie World</h1>
+        <p>Survive the night. Alone, or with up to three friends.</p>
+      </div>
+      <a class="only" href="https://github.com/notAnKy/zombieworldweb/releases/latest/download/ZombieWorld.exe"><svg class="down" viewBox="0 0 40 44" aria-hidden="true"><path d="M15 2h10v20h11L20 42 4 22h11z"/></svg><span><strong>Download for Windows</strong><small>Free, 268 MB</small></span><svg class="down" viewBox="0 0 40 44" aria-hidden="true"><path d="M15 2h10v20h11L20 42 4 22h11z"/></svg></a>
+    </div>
+    <div class="clock">
+      <output id="time" for="hour">18:40</output>
+      <div>
+        <label for="hour">Drag the hour</label>
+        <input id="hour" type="range" min="540" max="1410" step="5" value="1120" aria-valuetext="18:40">
+        <p id="mood" aria-live="polite">The shops are shut. So are the doors, if you are lucky.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="bar" aria-label="Page">
+    <a class="home" href="#top">Zombie World</a>
+    <ul>
+      <li><a href="#lands">Lands</a></li>
+      <li><a href="#zombies">Zombies</a></li>
+      <li><a href="#together">Play together</a></li>
+      <li><a href="#town">Your town</a></li>
+    </ul>
+    <a class="get" href="#get">Download</a>
+  </nav>
+
+  <section class="intro" id="lands">
+    <h2>Every exit is worse than the last</h2>
+    <p>You wake up in a walled city with a bat, a pistol and 15 bullets. Outside lie almost 8 by 8 kilometres, and every new world puts the roads, towns and secrets somewhere else. The exit number tells you how dangerous a land is. It also tells you how good the loot is.</p>
+  </section>
+
+  <section class="lands" aria-label="The seven lands">
+    <div class="jump"><ol><li><a href="#farm" data-i="0"><span class="sr">Exit 1, Farmland</span><span aria-hidden="true">1</span></a></li><li><a href="#forest" data-i="1"><span class="sr">Exit 2, Forest</span><span aria-hidden="true">2</span></a></li><li><a href="#swamp" data-i="2"><span class="sr">Exit 3, Swamp</span><span aria-hidden="true">3</span></a></li><li><a href="#desert" data-i="3"><span class="sr">Exit 4, Desert</span><span aria-hidden="true">4</span></a></li><li><a href="#snow" data-i="4"><span class="sr">Exit 5, Snow</span><span aria-hidden="true">5</span></a></li><li><a href="#city" data-i="5"><span class="sr">Exit 6, Dead city</span><span aria-hidden="true">6</span></a></li><li><a href="#zero" data-i="6"><span class="sr">Exit 7, Ground Zero</span><span aria-hidden="true">7</span></a></li></ol></div>
+    <div class="stack">
+      <article class="land" id="farm">
+        <img src="img/farm.webp" srcset="img/farm-small.webp 1100w, img/farm.webp 1920w" sizes="100vw" alt="Two players on a road beside a sunflower field in the evening, zombies on both sides" width="1920" height="1080" loading="lazy">
+        <div class="exit">
+          <p class="tab">Exit 1</p>
+          <div class="board"><h3>Farmland</h3><p>Nothing special. Learn how to live here first.</p></div>
+          <p class="bring">Bring: A bat and good shoes</p>
+        </div>
+      </article>
+      <article class="land" id="forest">
+        <img src="img/forest.webp" srcset="img/forest-small.webp 1100w, img/forest.webp 1920w" sizes="100vw" alt="Two players between yellow autumn trees and rocks" width="1920" height="1080" loading="lazy">
+        <div class="exit">
+          <p class="tab">Exit 2</p>
+          <div class="board"><h3>Forest</h3><p>Thorn bushes make you bleed. Stalkers wait between the trees.</p></div>
+          <p class="bring">Bring: Hunter trousers, a flashlight</p>
+        </div>
+      </article>
+      <article class="land" id="swamp">
+        <img src="img/swamp.webp" srcset="img/swamp-small.webp 1100w, img/swamp.webp 1920w" sizes="100vw" alt="Two players at night between giant glowing mushrooms" width="1920" height="1080" loading="lazy">
+        <div class="exit">
+          <p class="tab">Exit 3</p>
+          <div class="board"><h3>Swamp</h3><p>The air is poison. It never kills you, but it takes most of your health.</p></div>
+          <p class="bring">Bring: A gas mask and filters</p>
+        </div>
+      </article>
+      <article class="land" id="desert">
+        <img src="img/desert.webp" srcset="img/desert-small.webp 1100w, img/desert.webp 1920w" sizes="100vw" alt="Two players at a fruit stall under palm trees, burning zombies around them" width="1920" height="1080" loading="lazy">
+        <div class="exit">
+          <p class="tab">Exit 4</p>
+          <div class="board"><h3>Desert</h3><p>The heat, and something that swims under the sand.</p></div>
+          <p class="bring">Bring: Water, a desert wrap</p>
+        </div>
+      </article>
+      <article class="land" id="snow">
+        <img src="img/snow.webp" srcset="img/snow-small.webp 1100w, img/snow.webp 1920w" sizes="100vw" alt="Two players on a frozen lake at night between ice crystals" width="1920" height="1080" loading="lazy">
+        <div class="exit">
+          <p class="tab">Exit 5</p>
+          <div class="board"><h3>Snow</h3><p>The cold. You get slower and slower.</p></div>
+          <p class="bring">Bring: Fire, hot food, a parka</p>
+        </div>
+      </article>
+      <article class="land" id="city">
+        <img src="img/city.webp" srcset="img/city-small.webp 1100w, img/city.webp 1920w" sizes="100vw" alt="Zombies in front of lit skyscrapers at night" width="1920" height="1080" loading="lazy">
+        <div class="exit">
+          <p class="tab">Exit 6</p>
+          <div class="board"><h3>Dead city</h3><p>Every bite can infect you, and the towers are full.</p></div>
+          <p class="bring">Bring: Medicine, riot gear</p>
+        </div>
+      </article>
+      <article class="land" id="zero">
+        <img src="img/zero.webp" srcset="img/zero-small.webp 1100w, img/zero.webp 1920w" sizes="100vw" alt="Two players in hazmat suits surrounded by glowing mutants" width="1920" height="1080" loading="lazy">
+        <div class="exit">
+          <p class="tab">Exit 7</p>
+          <div class="board"><h3>Ground Zero</h3><p>Radiation. Without a suit you have about a minute. The gate is shut until you have six parts of a key.</p></div>
+          <p class="bring">Bring: A hazmat suit</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="zombies" id="zombies">
+    <div class="stage">
+      <div class="diamond"><img id="z-pic" src="img/z-walker.webp" alt="" width="460" height="600" loading="lazy"></div>
+      <div class="about" aria-live="polite">
+        <h2 id="z-name">Walker</h2>
+        <p id="z-does">Slow, but rarely alone. By day most of them sleep standing up.</p>
+        <dl>
+          <dt>Where</dt><dd id="z-at">Everywhere, from the first day</dd>
+          <dt>Weak side</dt><dd id="z-weak">Walk backwards and swing. One at a time it never reaches you.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="shelf">
+      <p>Twenty kinds of zombies, and seven you have to meet yourself. In the game, your book fills up the same way: kill one, and you learn what it does.</p>
+      <ul class="line">
+        <li><button type="button" class="who" data-k="walker" data-n="Walker" data-at="Everywhere, from the first day" data-does="Slow, but rarely alone. By day most of them sleep standing up." data-weak="Walk backwards and swing. One at a time it never reaches you." aria-pressed="true"><img src="img/z-walker.webp" alt="" width="460" height="600" loading="lazy"><span>Walker</span></button></li>
+        <li><button type="button" class="who" data-k="runner" data-n="Runner" data-at="Everywhere. More of them at night" data-does="Fast, and it does not get tired before you do." data-weak="Little health. Stand in a doorway or use a shotgun." aria-pressed="false"><img src="img/z-runner.webp" alt="" width="460" height="600" loading="lazy"><span>Runner</span></button></li>
+        <li><button type="button" class="who" data-k="crawler" data-n="Crawler" data-at="Everywhere from day 3, also inside houses" data-does="Low on the ground. You feel it before you see it." data-weak="Slow. Look down and use a bat." aria-pressed="false"><img src="img/z-crawler.webp" alt="" width="460" height="600" loading="lazy"><span>Crawler</span></button></li>
+        <li><button type="button" class="who" data-k="bloater" data-n="Bloater" data-at="The swamp. From day 2 now and then everywhere" data-does="Bursts into a green cloud that hurts you, and them." data-weak="Fire hurts it 40% more, and makes the cloud explode. Stay far away." aria-pressed="false"><img src="img/z-bloater.webp" alt="" width="460" height="600" loading="lazy"><span>Bloater</span></button></li>
+        <li><button type="button" class="who" data-k="spitter" data-n="Spitter" data-at="The swamp. From day 7 now and then everywhere" data-does="Spits acid from eleven steps away." data-weak="It cannot spit when you are closer than three steps. Go sideways, then go close." aria-pressed="false"><img src="img/z-spitter.webp" alt="" width="460" height="600" loading="lazy"><span>Spitter</span></button></li>
+        <li><button type="button" class="who" data-k="screamer" data-n="Screamer" data-at="The dead city. From day 9 now and then everywhere" data-does="One scream, and three more come running." data-weak="It breathes in for a second first. A good hit stops the scream." aria-pressed="false"><img src="img/z-screamer.webp" alt="" width="460" height="600" loading="lazy"><span>Screamer</span></button></li>
+        <li><button type="button" class="who" data-k="armored" data-n="Armored one" data-at="The dead city. From day 10 now and then everywhere" data-does="Bullets do less than half." data-weak="Crossbow, magnum, sniper, piercing shots and explosives go straight through the armor." aria-pressed="false"><img src="img/z-armored.webp" alt="" width="460" height="600" loading="lazy"><span>Armored one</span></button></li>
+        <li><button type="button" class="who" data-k="stalker" data-n="Stalker" data-at="The forest, between the bushes" data-does="Looks like a bush. Goes around you while you look, and comes when you do not." data-weak="Hold your flashlight on it. Fire hurts it half as much again." aria-pressed="false"><img src="img/z-stalker.webp" alt="" width="460" height="600" loading="lazy"><span>Stalker</span></button></li>
+        <li><button type="button" class="who" data-k="burrower" data-n="Burrower" data-at="The desert, under the sand" data-does="Swims through the sand and comes up under your feet." data-weak="It needs soft ground. Stand on a road or in a house. Under the sand only explosions reach it." aria-pressed="false"><img src="img/z-burrower.webp" alt="" width="460" height="600" loading="lazy"><span>Burrower</span></button></li>
+        <li><button type="button" class="who" data-k="frozen" data-n="Frozen one" data-at="The snow" data-does="Very slow, very tough. Every hit makes you colder." data-weak="Fire hurts it more than twice as much." aria-pressed="false"><img src="img/z-frozen.webp" alt="" width="460" height="600" loading="lazy"><span>Frozen one</span></button></li>
+        <li><button type="button" class="who" data-k="brute" data-n="Brute" data-at="The dead city from day 8, everywhere from day 14, and at the end of a horde" data-does="Roars, then runs straight at you." data-weak="Step aside at the last moment. When it hits a wall it stands still for a second." aria-pressed="false"><img src="img/z-brute.webp" alt="" width="460" height="600" loading="lazy"><span>Brute</span></button></li>
+        <li><button type="button" class="who" data-k="hunter" data-n="Night hunter" data-at="Anywhere at night, from day 18" data-does="Hears twice as far as the others, and jumps." data-weak="Your flashlight slows it down. Daylight burns it." aria-pressed="false"><img src="img/z-hunter.webp" alt="" width="460" height="600" loading="lazy"><span>Night hunter</span></button></li>
+        <li><button type="button" class="who" data-k="hoarder" data-n="Hoarder" data-at="Anywhere from day 2, but rare. Listen for something that rattles" data-does="Does not fight. Runs away with everything it ever found." data-weak="It is gone after 45 seconds. Shoot, do not only run." aria-pressed="false"><img src="img/z-hoarder.webp" alt="" width="460" height="600" loading="lazy"><span>Hoarder</span></button></li>
+        <li><button type="button" class="who" data-k="mutant" data-n="Mutant" data-at="Inside Ground Zero. From day 25 everywhere" data-does="Two kinds in one. You never know which two." data-weak="Look at it first: a green cloud, a spit, a scream or sparks on the armor tell you what it has." aria-pressed="false"><img src="img/z-mutant.webp" alt="" width="460" height="600" loading="lazy"><span>Mutant</span></button></li>
+        <li><button type="button" class="who" data-k="thorn" data-n="Thorny one" data-at="Mutants of the forest" data-does="Every hit makes you bleed." data-weak="Keep it away from you. Its thorns do nothing against bullets." aria-pressed="false"><img src="img/z-thorn.webp" alt="" width="460" height="600" loading="lazy"><span>Thorny one</span></button></li>
+        <li><button type="button" class="who" data-k="gas" data-n="Toxic one" data-at="Mutants of the swamp" data-does="Poisons you when it hits, and bursts into a cloud." data-weak="Fire makes the cloud explode, best between the others." aria-pressed="false"><img src="img/z-gas.webp" alt="" width="460" height="600" loading="lazy"><span>Toxic one</span></button></li>
+        <li><button type="button" class="who" data-k="burn" data-n="Burning one" data-at="Mutants of the desert, and special ones everywhere" data-does="Sets you on fire, and burns the ground where it dies." data-weak="Fire does nothing to it. Roll to put yourself out, and do not stand where it falls." aria-pressed="false"><img src="img/z-burn.webp" alt="" width="460" height="600" loading="lazy"><span>Burning one</span></button></li>
+        <li><button type="button" class="who" data-k="ice" data-n="Icy one" data-at="Mutants of the snow" data-does="Makes you slow and cold." data-weak="Ice does nothing to it. When it dies it freezes the others around it, so kill it in the crowd." aria-pressed="false"><img src="img/z-ice.webp" alt="" width="460" height="600" loading="lazy"><span>Icy one</span></button></li>
+        <li><button type="button" class="who" data-k="shock" data-n="Charged one" data-at="Mutants of the dead city, and special ones everywhere" data-does="One touch takes your stamina." data-weak="When it dies the shock jumps to the others close by. You cannot stun it." aria-pressed="false"><img src="img/z-shock.webp" alt="" width="460" height="600" loading="lazy"><span>Charged one</span></button></li>
+        <li><button type="button" class="who" data-k="thick" data-n="Thick skin" data-at="Anywhere from day 4, but rare" data-does="Three times the health. Hard to push away." data-weak="Nothing special. Take your time, or your best weapon." aria-pressed="false"><img src="img/z-thick.webp" alt="" width="460" height="600" loading="lazy"><span>Thick skin</span></button></li>
+        <li><button type="button" class="who unknown" data-k="thresher" aria-pressed="false"><img src="img/z-thresher.webp" alt="" width="460" height="600" loading="lazy"><span>?</span></button></li>
+        <li><button type="button" class="who unknown" data-k="thorna" aria-pressed="false"><img src="img/z-thorna.webp" alt="" width="460" height="600" loading="lazy"><span>?</span></button></li>
+        <li><button type="button" class="who unknown" data-k="ringer" aria-pressed="false"><img src="img/z-ringer.webp" alt="" width="460" height="600" loading="lazy"><span>?</span></button></li>
+        <li><button type="button" class="who unknown" data-k="driller" aria-pressed="false"><img src="img/z-driller.webp" alt="" width="460" height="600" loading="lazy"><span>?</span></button></li>
+        <li><button type="button" class="who unknown" data-k="frostdoc" aria-pressed="false"><img src="img/z-frostdoc.webp" alt="" width="460" height="600" loading="lazy"><span>?</span></button></li>
+        <li><button type="button" class="who unknown" data-k="landlord" aria-pressed="false"><img src="img/z-landlord.webp" alt="" width="460" height="600" loading="lazy"><span>?</span></button></li>
+        <li><button type="button" class="who unknown" data-k="seventh" aria-pressed="false"><img src="img/z-seventh.webp" alt="" width="460" height="600" loading="lazy"><span>?</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="together" id="together">
+    <img class="wide" src="img/team.webp" srcset="img/team-small.webp 1100w, img/team.webp 1920w" sizes="100vw" alt="Four players back to back on a street at night, shooting in every direction" width="1920" height="1080" loading="lazy">
+    <div class="cols">
+      <div>
+        <h2>Bring three friends</h2>
+        <p>One of you hosts the world on their own PC, the others drop in. The story, the town, the cars and every quest reward are for all of you. Loot is not shared: the same closet gives each of you something different, so nobody has to run ahead.</p>
+        <p>When you go down, a friend has 60 seconds to pick you up.</p>
+        <ul class="crew"><li class="c0">Host</li><li class="c1">Friend 1</li><li class="c2">Friend 2</li><li class="c3">Friend 3</li></ul>
+      </div>
+      <div>
+        <h3>How to start</h3>
+        <ol class="steps">
+          <li>The host clicks “Play together” and picks a world.</li>
+          <li>The host copies the invite code and sends it to the friends, in any chat.</li>
+          <li>The friends click “Play together”, paste the code and join. On the same Wi-Fi they need no code, the host lets them in.</li>
+        </ol>
+        <p class="note">Playing over the internet depends on the host’s router and internet provider. If it does not work, let another friend host, or open the help button in the game.</p>
+      </div>
+      <div>
+        <h3>Is hosting safe?</h3>
+        <ul class="safe">
+          <li>Nobody gets in without your code or your “Let in”.</li>
+          <li>The connection is encrypted.</li>
+          <li>Friends can only send short game messages, never files. Your PC checks every one.</li>
+          <li>You can send anybody away, and the old code stops working.</li>
+          <li>Friends can see your internet address, as in every game without a server in between. Invite people you know.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="town" id="town">
+    <img src="img/town.webp" srcset="img/town-small.webp 1100w, img/town.webp 1920w" sizes="(min-width: 900px) 62vw, 100vw" alt="A small wooden house in a sunflower field at night, with its roof cut open and people inside" width="1920" height="1080" loading="lazy">
+    <div class="said">
+      <h2>Then build something worth defending</h2>
+      <p>Put up walls from wood, stone or steel. Grow your own food. Rescue people, give them a bed and a job, and the camp becomes a town. Every few nights a horde comes for the flag.</p>
+      <dl class="miles">
+        <div><dt>Towns to search</dt><dd>40</dd></div>
+        <div><dt>Guns to find</dt><dd>29</dd></div>
+        <div><dt>Story quests</dt><dd>25</dd></div>
+        <div><dt>Side quests</dt><dd>40</dd></div>
+        <div><dt>Golden gnomes</dt><dd>50</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="get-it" id="get">
+    <div class="gantry">
+      <div class="board big">
+        <h2>Free. No account, no launcher.</h2>
+        <p>One file. Put it in any folder and double-click it.</p>
+      </div>
+      <a class="only" href="https://github.com/notAnKy/zombieworldweb/releases/latest/download/ZombieWorld.exe"><svg class="down" viewBox="0 0 40 44" aria-hidden="true"><path d="M15 2h10v20h11L20 42 4 22h11z"/></svg><span><strong>Download for Windows</strong><small>Free, 268 MB</small></span><svg class="down" viewBox="0 0 40 44" aria-hidden="true"><path d="M15 2h10v20h11L20 42 4 22h11z"/></svg></a>
+      <p class="phone">You are on a phone or tablet. The game needs a Windows PC, so open this page there.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>What your PC needs</h3>
+        <p>Windows 10 or 11, 64 bit, and a graphics card with Vulkan. Most cards from the last eight years have it. The game uses about 3 GB of memory.</p>
+        <p>It was tested on a laptop with an RTX 3050. On a weaker PC, start with Low in the settings.</p>
+      </div>
+      <div>
+        <h3>If Windows warns you</h3>
+        <p>Windows shows a blue box for games it has not seen often. Click “More info”, then “Run anyway”. If you play with friends, it also asks about the network: click “Allow”.</p>
+      </div>
+      <div>
+        <h3>If something breaks</h3>
+        <p>This is an early version. A black screen usually means an old graphics driver, so update that first. Friends can only join with the same version of the game.</p>
+        <p><a href="https://github.com/notAnKy/zombieworldweb/releases">All versions on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Zombie World, for Windows. Every picture on this page is from the game.</p>
+  <p>Made with the Godot Engine. <a href="licenses.txt">Licences</a></p>
+</footer>
+</body>
+</html>
