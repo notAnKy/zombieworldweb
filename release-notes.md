@@ -1,14 +1,16 @@
-Zombie World 0.2: feedback from the first evenings of playing together.
+Zombie World 0.3: feedback from the first evenings over the internet.
 
 **New in this version**
 
-- Bosses are much harder: more health, faster attacks, combinations, three parts in every fight. They grow with every friend.
-- Cellars and boss places: nothing stands in the doorways any more, and narrow passages are wider.
-- Backpack and chest: put things in any place. Weapons can go into the backpack, also the bat, and can be dropped any time. An old weapon is never lost when you take a new one.
-- The chainsaw is quiet until you use it, and breaks after 200 cuts. A workbench repairs it.
-- Health and food are easier to see.
-- A lot less rain.
-- Fixed: a car could vanish after everybody got out.
+- Hold the heal key or the throw key: a wheel opens. Point at a bandage, first aid kit, grenade or whatever you have, and let go. After that a short press uses it.
+- Zoom: U switches between close, normal and far. Ctrl and the mouse wheel zooms in small steps.
+- Looking up (Y) is a switch now: press once to look up, again to look down.
+- New, quieter sounds for cars, helicopter and plane, with their own slider in the settings.
+- You get hungry half as fast.
+- The chainsaw shows how many of its 200 cuts are left.
+- Keys on the screen look like keys, and small signs show what each one uses.
+- Fixed: backpack and crafting no longer jump and flicker when you point at things.
+- Fixed: "Back" did nothing on the help page while you host. The game also remembers the internet address you typed.
 
 **You had an older version?** Download `ZombieWorld.exe` and put it in the place of the old one. Your worlds are not in that file, so you keep them. All players in one game need the same version.
 
@@ -19,4 +21,4 @@ Zombie World 0.2: feedback from the first evenings of playing together.
 This is an early version. Playing over the internet depends on the router and internet provider of the host.
 
 SHA-256 of `ZombieWorld.exe`:
-`0e9627b6de48a979059d81bc640d1c23d20d518ba2a59b937d96c0294f125349`
+`1e1718f9334e9e446eba4bfbfffdda895396e6461979c2af6ba2544ef018dc64`
