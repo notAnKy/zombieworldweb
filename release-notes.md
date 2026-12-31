@@ -1,6 +1,10 @@
-Zombie World 0.3: feedback from the first evenings over the internet.
+Zombie World 0.3.1: see how good everybody's connection is.
 
-**New in this version**
+**New in 0.3.1**
+
+- Playing together: everybody sees the ping of everybody, under the small map and on the page "Playing together". Green is good, yellow is fine, red is slow. "No answer" means the line to the host is stuck.
+
+**New in 0.3**
 
 - Hold the heal key or the throw key: a wheel opens. Point at a bandage, first aid kit, grenade or whatever you have, and let go. After that a short press uses it.
 - Zoom: U switches between close, normal and far. Ctrl and the mouse wheel zooms in small steps.
@@ -21,4 +25,4 @@ Zombie World 0.3: feedback from the first evenings over the internet.
 This is an early version. Playing over the internet depends on the router and internet provider of the host.
 
 SHA-256 of `ZombieWorld.exe`:
-`1e1718f9334e9e446eba4bfbfffdda895396e6461979c2af6ba2544ef018dc64`
+`fcc739689cd2d3f38ead6b319d4b4c6a4d20bf530a16c8cbf8302f4659006629`
